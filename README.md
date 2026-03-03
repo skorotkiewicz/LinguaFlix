@@ -2,8 +2,9 @@
 
 **Learn languages on Netflix — pause to instantly see subtitles in your native language.**
 
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/bllbooanjfhngljkndcaehbojpdhooka?style=flat-square)](https://chromewebstore.google.com/detail/linguaflix/bllbooanjfhngljkndcaehbojpdhooka)
+[![Website](https://img.shields.io/badge/website-linguaflix.marcinslowikowski.com-b81d13?style=flat-square)](https://linguaflix.marcinslowikowski.com/)
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/bllbooanjfhngljkndcaehbojpdhooka?style=flat-square)](https://chromewebstore.google.com/detail/linguaflix/bllbooanjfhngljkndcaehbojpdhooka)
 [![Edge Add-on](https://img.shields.io/badge/dynamic/json?style=flat-square&label=edge%20add-on&prefix=v&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fjlldpadnheggflcjmikklpepdkojglaa)](https://microsoftedge.microsoft.com/addons/detail/linguaflix/jlldpadnheggflcjmikklpepdkojglaa)
 
 
