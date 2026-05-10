@@ -17,12 +17,39 @@ export default defineContentScript({
     let SubtitleParser, SubtitleDisplay, NavigationDetector, VideoDetector, PlaybackDetector, PlayerAPIConnector, SubtitleFetcher, Settings;
     let userSettings = null; // Store loaded settings
 
+    /**
+     * Wait for extension URL to be injected by ISOLATED world script
+     * Bounded retry: 50ms intervals, max 5 seconds (100 attempts)
+     * @returns {Promise<string>} Extension base URL
+     * @throws {Error} If timeout exceeded or element not found
+     */
+    async function waitForExtensionUrl() {
+      const POLL_INTERVAL_MS = 50;
+      const MAX_WAIT_MS = 5000;
+      const MAX_ATTEMPTS = MAX_WAIT_MS / POLL_INTERVAL_MS;
+      
+      for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+        const settingsEl = document.getElementById('linguaflix-settings');
+        const extensionUrl = settingsEl?.dataset?.extensionUrl;
+        
+        if (settingsEl && extensionUrl) {
+          console.log('[LinguaFlix] Extension URL found after', attempt * POLL_INTERVAL_MS, 'ms');
+          return extensionUrl;
+        }
+        
+        // Wait before next attempt
+        await new Promise(resolve => setTimeout(resolve, POLL_INTERVAL_MS));
+      }
+      
+      throw new Error(`Timeout: extensionUrl not found after ${MAX_WAIT_MS}ms. Ensure settings-injector.js is running in ISOLATED world.`);
+    }
+
     async function loadModules() {
       console.log('[LinguaFlix] Loading modules via dynamic import...');
 
-      // Get extension URL from DOM (injected by ISOLATED world script)
-      const settingsEl = document.getElementById('linguaflix-settings');
-      const baseUrl = settingsEl?.dataset?.extensionUrl || '';
+      // Wait for extension URL to be injected by ISOLATED world script
+      // with bounded retry to avoid resolving against page origin
+      const baseUrl = await waitForExtensionUrl();
       console.log('[LinguaFlix] Loading modules from:', baseUrl);
       
       const modules = await Promise.all([
