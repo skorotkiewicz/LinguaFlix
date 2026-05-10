@@ -26,7 +26,11 @@ pnpm-lock.yaml
 # Build artifacts
 dist/
 build/
+.output/
 *.zip
+
+# WXT
+.wxt/
 
 # Logs
 logs/
