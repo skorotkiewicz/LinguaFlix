@@ -50,5 +50,5 @@ export default defineContentScript({
         document.documentElement.appendChild(settingsEl);
       }
     })();
-  },
+  }
 });

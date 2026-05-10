@@ -210,5 +210,5 @@ export default defineContentScript({
         console.error('[LinguaFlix] Failed to load modules:', err);
       }
     })();
-  },
+  }
 });
