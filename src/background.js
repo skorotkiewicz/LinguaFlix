@@ -1,3 +1,5 @@
+import { defineBackground } from 'wxt/utils/define-background';
+
 /**
  * background.js
  * 
@@ -5,10 +7,12 @@
  * Handles extension installation and opens settings page
  */
 
-chrome.runtime.onInstalled.addListener(({ reason }) => {
-  if (reason === 'install') {
-    // Open settings page on first install
-    chrome.tabs.create({ url: 'options.html' });
-    console.log('[LinguaFlix] Extension installed. Opening settings page...');
-  }
+export default defineBackground(() => {
+  chrome.runtime.onInstalled.addListener(({ reason }) => {
+    if (reason === 'install') {
+      // Open settings page on first install
+      chrome.tabs.create({ url: chrome.runtime.getURL('/options.html') });
+      console.log('[LinguaFlix] Extension installed. Opening settings page...');
+    }
+  });
 });

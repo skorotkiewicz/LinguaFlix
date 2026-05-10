@@ -51,7 +51,8 @@ document.getElementById('saveBtn').addEventListener('click', async () => {
     console.log('[LinguaFlix Settings] Settings saved:', { overlayLanguage, preferClosedCaptions });
   } catch (err) {
     console.error('[LinguaFlix Settings] Error saving settings:', err);
-    showStatus(chrome.i18n.getMessage('errorSaving'), 'error');
+    console.error('[LinguaFlix Settings] Error details:', err.message || 'No message');
+    showStatus('Error: ' + (err.message || 'Could not save settings'), 'error');
   }
 });
 
@@ -82,8 +83,10 @@ document.getElementById('resetBtn').addEventListener('click', async () => {
  */
 async function loadSettings() {
   return new Promise((resolve, reject) => {
-    chrome.storage.sync.get(DEFAULT_SETTINGS, (result) => {
+    // Use chrome.storage.local for better Firefox compatibility
+    chrome.storage.local.get(DEFAULT_SETTINGS, (result) => {
       if (chrome.runtime.lastError) {
+        console.error('[LinguaFlix Settings] Load error:', chrome.runtime.lastError);
         reject(chrome.runtime.lastError);
       } else {
         resolve(result);
@@ -99,8 +102,10 @@ async function loadSettings() {
  */
 async function saveSettings(settings) {
   return new Promise((resolve, reject) => {
-    chrome.storage.sync.set(settings, () => {
+    // Use chrome.storage.local for better Firefox compatibility
+    chrome.storage.local.set(settings, () => {
       if (chrome.runtime.lastError) {
+        console.error('[LinguaFlix Settings] Save error:', chrome.runtime.lastError);
         reject(chrome.runtime.lastError);
       } else {
         resolve();

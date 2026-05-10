@@ -48,16 +48,58 @@ Under the hood, the extension detects when Netflix loads subtitle files, parses 
 
 One click, no setup needed.
 
+**Firefox:** Currently available via [manual installation](#from-source-developer-mode) or check the releases page for pre-built `.zip` files.
+
 ### From source (developer mode)
 
+**Prerequisites:** [Bun](https://bun.sh/) or [Node.js](https://nodejs.org/)
+
 1. Clone the repo:
-   ```
+   ```bash
    git clone https://github.com/msl0/LinguaFlix
+   cd LinguaFlix
    ```
-2. Open `chrome://extensions/` in Chrome
-3. Enable **Developer mode** (top-right toggle)
-4. Click **Load unpacked** and select the `src/` directory
-5. Open the extension popup and go to **Settings** to choose your language
+
+2. Install dependencies:
+   ```bash
+   bun install
+   # or: npm install
+   ```
+
+3. Build the extension:
+   
+   **For Chrome:**
+   ```bash
+   bun run build
+   # or: npm run build
+   ```
+   
+   **For Firefox:**
+   ```bash
+   bun run build:firefox
+   # or: npm run build:firefox
+   ```
+
+4. Load in browser:
+   
+   **Chrome:**
+   - Open `chrome://extensions/`
+   - Enable **Developer mode** (top-right toggle)
+   - Click **Load unpacked** and select `.output/chrome-mv3/`
+   - Open the extension popup and go to **Settings** to choose your language
+   
+   **Firefox:**
+   - Open `about:debugging`
+   - Click **This Firefox**
+   - Click **Load Temporary Add-on**
+   - Select `.output/firefox-mv2/manifest.json`
+   - Or install the zip: `about:addons` → gear icon → **Install Add-on From File** → select `.output/linguaflix-1.2.1-firefox.zip`
+
+**Development mode (with hot reload):**
+```bash
+bun run dev        # Chrome
+bun run dev:firefox  # Firefox
+```
 
 ## FAQ
 
